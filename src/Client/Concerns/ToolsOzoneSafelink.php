@@ -13,7 +13,7 @@ use Revolution\AtProto\Lexicon\Contracts\Tools\Ozone\Safelink;
 
 trait ToolsOzoneSafelink
 {
-    public function addRule(string $url, string $pattern, string $action, string $reason, ?string $comment = null, ?string $createdBy = null): Response
+    public function addRule(string $url, string $pattern, string $action, string $reason, ?string $source = 'ozone/default', ?string $comment = null, ?string $createdBy = null): Response
     {
         return $this->call(
             api: Safelink::addRule,
@@ -31,7 +31,7 @@ trait ToolsOzoneSafelink
         );
     }
 
-    public function queryRules(?string $cursor = null, ?int $limit = 50, ?array $urls = null, ?string $patternType = null, ?array $actions = null, ?string $reason = null, ?string $createdBy = null, ?string $sortDirection = 'desc'): Response
+    public function queryRules(?string $cursor = null, ?int $limit = 50, ?array $urls = null, ?string $patternType = null, ?array $actions = null, ?string $reason = null, ?string $source = null, ?string $createdBy = null, ?string $sortDirection = 'desc'): Response
     {
         return $this->call(
             api: Safelink::queryRules,
@@ -40,7 +40,7 @@ trait ToolsOzoneSafelink
         );
     }
 
-    public function removeRule(string $url, string $pattern, ?string $comment = null, ?string $createdBy = null): Response
+    public function removeRule(string $url, string $pattern, ?string $source = 'ozone/default', ?string $comment = null, ?string $createdBy = null): Response
     {
         return $this->call(
             api: Safelink::removeRule,
@@ -49,7 +49,16 @@ trait ToolsOzoneSafelink
         );
     }
 
-    public function updateRule(string $url, string $pattern, string $action, string $reason, ?string $comment = null, ?string $createdBy = null): Response
+    public function syncSource(string $source, array $rules): Response
+    {
+        return $this->call(
+            api: Safelink::syncSource,
+            method: self::POST,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
+    public function updateRule(string $url, string $pattern, string $action, string $reason, ?string $source = 'ozone/default', ?string $comment = null, ?string $createdBy = null): Response
     {
         return $this->call(
             api: Safelink::updateRule,

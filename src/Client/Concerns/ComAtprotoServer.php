@@ -202,6 +202,15 @@ trait ComAtprotoServer
         );
     }
 
+    public function reserveKemKey(?string $did = null): Response
+    {
+        return $this->call(
+            api: Server::reserveKemKey,
+            method: self::POST,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
     public function reserveSigningKey(?string $did = null): Response
     {
         return $this->call(

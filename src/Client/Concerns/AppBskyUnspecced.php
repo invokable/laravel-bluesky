@@ -13,15 +13,6 @@ use Revolution\AtProto\Lexicon\Contracts\App\Bsky\Unspecced;
 
 trait AppBskyUnspecced
 {
-    public function getAtmosphereExploreTab(?array $langs = null, ?string $countryCode = null, ?string $regionCode = null): Response
-    {
-        return $this->call(
-            api: Unspecced::getAtmosphereExploreTab,
-            method: self::GET,
-            params: compact($this->params(__METHOD__)),
-        );
-    }
-
     public function getOnboardingSuggestedStarterPacks(?int $limit = 10): Response
     {
         return $this->call(
@@ -80,6 +71,51 @@ trait AppBskyUnspecced
     {
         return $this->call(
             api: Unspecced::getAgeAssuranceState,
+            method: self::GET,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
+    public function getAtmosphereApps(?string $category = null): Response
+    {
+        return $this->call(
+            api: Unspecced::getAtmosphereApps,
+            method: self::GET,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
+    public function getAtmosphereExploreArticleRecommendations(?string $viewer = null, ?int $limit = 25): Response
+    {
+        return $this->call(
+            api: Unspecced::getAtmosphereExploreArticleRecommendations,
+            method: self::GET,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
+    public function getAtmosphereExploreTab(?array $langs = null): Response
+    {
+        return $this->call(
+            api: Unspecced::getAtmosphereExploreTab,
+            method: self::GET,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
+    public function getAtmosphereTimeline(?string $cursor = null): Response
+    {
+        return $this->call(
+            api: Unspecced::getAtmosphereTimeline,
+            method: self::GET,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
+    public function getAtmosphereTimelineV2(?string $cursor = null): Response
+    {
+        return $this->call(
+            api: Unspecced::getAtmosphereTimelineV2,
             method: self::GET,
             params: compact($this->params(__METHOD__)),
         );

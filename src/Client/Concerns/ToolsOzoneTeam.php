@@ -40,6 +40,15 @@ trait ToolsOzoneTeam
         );
     }
 
+    public function listOnlineMembers(?int $limit = 50): Response
+    {
+        return $this->call(
+            api: Team::listOnlineMembers,
+            method: self::GET,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
     public function updateMember(string $did, ?bool $disabled = null, ?string $role = null): Response
     {
         return $this->call(

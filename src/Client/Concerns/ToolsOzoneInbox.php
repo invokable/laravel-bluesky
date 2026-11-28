@@ -13,10 +13,28 @@ use Revolution\AtProto\Lexicon\Contracts\Tools\Ozone\Inbox;
 
 trait ToolsOzoneInbox
 {
+    public function ackPushNotifications(array $items): Response
+    {
+        return $this->call(
+            api: Inbox::ackPushNotifications,
+            method: self::POST,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
     public function appealActionedSubject(array $subject, ?array $action = null, ?string $reason = null, ?array $modTool = null): Response
     {
         return $this->call(
             api: Inbox::appealActionedSubject,
+            method: self::POST,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
+    public function claimPushNotifications(?int $limit = 50): Response
+    {
+        return $this->call(
+            api: Inbox::claimPushNotifications,
             method: self::POST,
             params: compact($this->params(__METHOD__)),
         );
@@ -44,6 +62,15 @@ trait ToolsOzoneInbox
     {
         return $this->call(
             api: Inbox::getNotificationPreferences,
+            method: self::GET,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
+    public function getPushPreference(string $recipientDid, string $category): Response
+    {
+        return $this->call(
+            api: Inbox::getPushPreference,
             method: self::GET,
             params: compact($this->params(__METHOD__)),
         );

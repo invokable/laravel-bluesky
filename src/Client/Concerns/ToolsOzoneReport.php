@@ -22,7 +22,7 @@ trait ToolsOzoneReport
         );
     }
 
-    public function closeReports(string $subject, ?array $reportTypes = null, ?string $internalNote = null, ?bool $isAutomated = null): Response
+    public function closeReports(string $subject, ?bool $includeAllOwned = null, ?int $reportId = null, ?array $reportTypes = null, ?array $excludedReportTypes = null, ?int $actionEventId = null, ?string $internalNote = null, ?bool $isAutomated = null, mixed $meta = null): Response
     {
         return $this->call(
             api: Report::closeReports,
@@ -31,7 +31,7 @@ trait ToolsOzoneReport
         );
     }
 
-    public function createActivity(array $activity, ?int $reportId = null, ?int $eventId = null, ?string $internalNote = null, ?string $publicNote = null, ?bool $isAutomated = null): Response
+    public function createActivity(array $activity, ?int $reportId = null, ?int $eventId = null, ?string $internalNote = null, ?string $publicNote = null, ?bool $isAutomated = null, mixed $meta = null): Response
     {
         return $this->call(
             api: Report::createActivity,
@@ -85,6 +85,15 @@ trait ToolsOzoneReport
         );
     }
 
+    public function getStatGroupDetails(?int $queueId = null, ?string $moderatorDid = null, ?array $reportTypes = null, ?string $startDate = null, ?string $endDate = null): Response
+    {
+        return $this->call(
+            api: Report::getStatGroupDetails,
+            method: self::GET,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
     public function listActivities(int $reportId, ?int $limit = 50, ?string $cursor = null): Response
     {
         return $this->call(
@@ -98,6 +107,15 @@ trait ToolsOzoneReport
     {
         return $this->call(
             api: Report::queryActivities,
+            method: self::GET,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
+    public function queryModeratorActivity(string $moderator, string $createdAfter, string $createdBefore, ?array $types = null, ?int $limit = 50, ?string $cursor = null): Response
+    {
+        return $this->call(
+            api: Report::queryModeratorActivity,
             method: self::GET,
             params: compact($this->params(__METHOD__)),
         );
