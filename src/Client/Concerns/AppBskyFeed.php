@@ -112,6 +112,15 @@ trait AppBskyFeed
         );
     }
 
+    public function getPostVersions(string $uri): Response
+    {
+        return $this->call(
+            api: Feed::getPostVersions,
+            method: self::GET,
+            params: compact($this->params(__METHOD__)),
+        );
+    }
+
     public function getPosts(array $uris): Response
     {
         return $this->call(

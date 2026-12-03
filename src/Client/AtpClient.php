@@ -9,6 +9,7 @@ use Illuminate\Support\Traits\ForwardsCalls;
 use Illuminate\Support\Traits\Macroable;
 use Revolution\Bluesky\Client\SubClient\AdminClient;
 use Revolution\Bluesky\Client\SubClient\AtProtoClient;
+use Revolution\Bluesky\Client\SubClient\AtProtoSpaceClient;
 use Revolution\Bluesky\Client\SubClient\BskyClient;
 use Revolution\Bluesky\Client\SubClient\BskyNotification;
 use Revolution\Bluesky\Client\SubClient\ChatClient;
@@ -72,6 +73,14 @@ class AtpClient implements XrpcClient
     public function atproto(): AtProtoClient
     {
         return app(AtProtoClient::class)->withHttp($this->http());
+    }
+
+    /**
+     * AtProtoSpaceClient
+     */
+    public function space(): AtProtoSpaceClient
+    {
+        return app(AtProtoSpaceClient::class)->withHttp($this->http());
     }
 
     /**
